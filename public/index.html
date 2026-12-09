@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#080d1a"><meta name="description" content="AETHER — a modular universal intelligence workspace.">
+  <title>AETHER — Universal Intelligence</title>
+  <link rel="manifest" href="/manifest.webmanifest"><link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">✦</span><span>AETHER<small>UNIVERSAL INTELLIGENCE</small></span></a>
+      <button class="new-chat" id="newChat">＋ <span>New conversation</span></button>
+      <p class="nav-label">WORKSPACE</p>
+      <button class="nav-item active" data-view="chat">◈ <span>AI Assistant</span></button>
+      <button class="nav-item" data-view="overview">⌘ <span>Overview</span></button>
+      <button class="nav-item" data-view="engines">✧ <span>Intelligence engines</span></button>
+      <button class="nav-item" data-view="tools">▦ <span>Tools & modules</span></button>
+      <div class="sidebar-bottom"><div class="status-dot"></div><span>Core online · v0.1.0</span><button id="installBtn" class="install-btn" hidden>Install app</button></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button><div><span class="eyebrow">YOUR INTELLIGENCE SPACE</span><h1 id="pageTitle">AI Assistant</h1></div><div class="top-status"><i></i><span id="systemStatus">Checking core…</span></div></header>
+      <section class="view active" id="chatView">
+        <div class="welcome" id="welcome"><div class="orb">✦</div><p class="eyebrow">INTELLIGENCE, CONNECTED</p><h2>What shall we <span>discover</span> today?</h2><p class="muted">Ask a question, explore an idea, or start building something.</p>
+          <div class="suggestions"><button data-prompt="Explain how the human brain learns.">Understand a topic <b>↗</b></button><button data-prompt="Help me plan a software project step by step.">Build a project <b>↗</b></button><button data-prompt="Give me a clear research plan for a new idea.">Research an idea <b>↗</b></button></div>
+        </div>
+        <div class="messages" id="messages" aria-live="polite"></div>
+        <form class="composer" id="chatForm"><textarea id="messageInput" rows="1" maxlength="8000" placeholder="Message AETHER…" aria-label="Message AETHER"></textarea><div class="composer-foot"><span>Enter to send · Shift + Enter for a new line</span><button id="sendBtn" type="submit" aria-label="Send message">↑</button></div></form>
+        <p class="disclaimer">AETHER v0.1.0 · Demo mode until an AI provider is connected. Verify important information.</p>
+      </section>
+      <section class="view page-view" id="overviewView"><div class="hero-panel"><p class="eyebrow">AETHER CORE</p><h2>One workspace.<br><span>Many intelligences.</span></h2><p>Five pillars guide the platform: Intelligence, Memory, Agency, Creation and Presence.</p></div><div class="stat-grid"><article class="stat"><small>PLATFORM VERSION</small><strong>0.1.0</strong><span>Foundation release</span></article><article class="stat"><small>CORE STATUS</small><strong id="overviewStatus">Online</strong><span>Node.js API active</span></article><article class="stat"><small>AI PROVIDER</small><strong id="providerStatus">Demo</strong><span>Connect a model to activate</span></article></div><h3>Development principles</h3><div class="module-grid"><article class="module"><b>Build in modules</b><p>Independent engines with clear interfaces.</p></article><article class="module"><b>Verify every feature</b><p>Implemented is not the same as tested.</p></article><article class="module"><b>Safety by design</b><p>Permissions, privacy and human approval.</p></article></div></section>
+      <section class="view page-view" id="enginesView"><p class="eyebrow">MODULAR ARCHITECTURE</p><h2>Intelligence engines</h2><p class="muted">These are planned modules. Each will move through Planned → In Progress → Implemented → Tested.</p><div class="module-grid" id="engineGrid"></div></section>
+      <section class="view page-view" id="toolsView"><p class="eyebrow">CAPABILITY DIRECTORY</p><h2>Tools & modules</h2><p class="muted">A roadmap of capabilities for the AETHER ecosystem.</p><div class="module-grid" id="toolGrid"></div></section>
+    </main>
+  </div>
+  <script src="/app.js" type="module"></script>
+</body></html>
