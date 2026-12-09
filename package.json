@@ -1,0 +1,14 @@
+{
+  "name": "aether-universal-intelligence",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AETHER Universal Intelligence platform",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test",
+    "check": "node --check server.js && node --check public/app.js"
+  }
+}
