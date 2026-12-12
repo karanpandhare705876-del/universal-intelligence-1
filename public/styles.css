@@ -6,3 +6,44 @@
 @keyframes queen-float{0%,100%{transform:translateY(3px)}50%{transform:translateY(-7px)}}@keyframes wing-glow{from{opacity:.72}to{opacity:1}}
 @media(max-width:760px){.cosmic-stage{height:340px}.queen-art{height:300px}.cosmic-controls{grid-template-columns:1fr}.cosmic-heading{margin-bottom:14px}}
 @media(prefers-reduced-motion:reduce){.queen-art,.wing-shape{animation:none}}
+
+/* Cosmic Angel Queen — celestial polish pass */
+.cosmic-view{max-width:1120px}
+.cosmic-heading{margin-bottom:26px}
+.cosmic-heading .eyebrow{color:#b8a9d6}
+.cosmic-stage{height:clamp(370px,48vw,510px);border-color:#665a7b66;box-shadow:inset 0 0 90px #7e72b51c,0 24px 80px #0005}
+.cosmic-stage:before,.cosmic-stage:after{content:"";position:absolute;inset:12px;border:1px solid #e7d5aa18;border-radius:15px;pointer-events:none}
+.cosmic-stage:after{inset:20px;border-color:#9ed9ef12}
+.cosmic-stars{background-size:100% 100%;animation:star-drift 28s linear infinite}
+.cosmic-ring{box-shadow:0 0 18px #b9c8e622,inset 0 0 16px #b9c8e611}
+.ring-a{width:min(420px,72vw);height:150px}
+.ring-b{width:300px;height:300px}
+.ring-c{width:min(490px,84vw);height:205px}
+.queen-aura{width:260px;height:320px;background:radial-gradient(ellipse,#b4c6f04a 0%,#9c8ad62a 48%,transparent 72%);filter:blur(24px)}
+.queen-art{height:min(410px,86%);max-width:94%;filter:drop-shadow(0 0 16px #c3d9ff55) drop-shadow(0 15px 22px #060b18aa)}
+.queen-halo{transform-origin:260px 177px;animation:halo-turn 32s linear infinite}
+.queen-wings{transform-origin:260px 240px;animation:wings-breathe 5s ease-in-out infinite}
+.queen-crown{animation:crown-shimmer 4s ease-in-out infinite alternate}
+.gown-stars{animation:star-pulse 3.5s ease-in-out infinite alternate}
+.cosmic-values{max-width:850px;margin:13px auto 0;display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
+.cosmic-values span{font-size:10px;letter-spacing:.5px;color:#c7d7eb;padding:8px 13px;border:1px solid #36445d;border-radius:99px;background:linear-gradient(120deg,#17243a,#111a2a)}
+.cosmic-controls{margin-top:13px}
+.cosmic-mode,.cosmic-message{background:linear-gradient(145deg,#111e31,#0c1523);border-color:#35445e;box-shadow:0 10px 35px #0002}
+.cosmic-message{position:relative;overflow:hidden}
+.cosmic-message:after{content:"✧";position:absolute;right:20px;top:13px;font-size:26px;color:#cdbb91;opacity:.18}
+.mode-btn{transition:all .2s ease}
+.mode-btn:hover{border-color:#a9c7e5;color:#fff;transform:translateY(-1px)}
+.mode-btn:focus-visible,.primary-btn:focus-visible{outline:2px solid #9edce9;outline-offset:3px}
+.cosmic-message .primary-btn{border:1px solid #d8c395;border-radius:9px;background:linear-gradient(110deg,#e5d4ae,#a9cce3);color:#172033;font-weight:700;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.cosmic-message .primary-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px #9bcbe933}
+.cosmic-stage[data-mode="creative"]{background:radial-gradient(ellipse at 50% 53%,#8965a955,transparent 34%),radial-gradient(ellipse at 50% 100%,#243c68,transparent 65%),linear-gradient(145deg,#17152e,#0b1220 65%,#281b37)}
+.cosmic-stage[data-mode="guardian"]{background:radial-gradient(ellipse at 50% 53%,#a18a574d,transparent 34%),radial-gradient(ellipse at 50% 100%,#283c54,transparent 65%),linear-gradient(145deg,#171c2b,#0b1220 65%,#30271e)}
+.cosmic-stage[data-mode="creative"] .queen-art{filter:drop-shadow(0 0 23px #d3a9ff77)}
+.cosmic-stage[data-mode="guardian"] .queen-art{filter:drop-shadow(0 0 22px #f0d49a77)}
+@keyframes halo-turn{to{transform:rotate(360deg)}}
+@keyframes wings-breathe{0%,100%{transform:scaleX(.985)}50%{transform:scaleX(1.015)}}
+@keyframes crown-shimmer{from{filter:brightness(.94)}to{filter:brightness(1.18)}}
+@keyframes star-pulse{from{opacity:.55}to{opacity:1}}
+@keyframes star-drift{from{background-position:0 0}to{background-position:35px -45px}}
+@media(max-width:760px){.cosmic-stage{height:390px}.queen-art{height:min(350px,86%)}.ring-b{width:250px;height:250px}.cosmic-values{gap:6px}.cosmic-values span{font-size:9px;padding:7px 10px}}
+@media(prefers-reduced-motion:reduce){.cosmic-stars,.queen-halo,.queen-wings,.queen-crown,.gown-stars{animation:none}.mode-btn,.cosmic-message .primary-btn{transition:none}}
