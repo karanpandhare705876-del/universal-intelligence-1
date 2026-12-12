@@ -1,6 +1,6 @@
 const $=s=>document.querySelector(s);
-const views={chat:$("#chatView"),overview:$("#overviewView"),engines:$("#enginesView"),tools:$("#toolsView")};
-const titles={chat:"AI Assistant",overview:"Overview",engines:"Intelligence engines",tools:"Tools & modules"};
+const views={chat:$("#chatView"),overview:$("#overviewView"),engines:$("#enginesView"),tools:$("#toolsView"),cosmic:$("#cosmicView")};
+const titles={chat:"AI Assistant",overview:"Overview",engines:"Intelligence engines",tools:"Tools & modules",cosmic:"Cosmic Angel Queen"};
 const engines=[["Reasoning engine","Planning, analysis, problem solving and verification."],["Knowledge engine","Structured knowledge domains and retrieval."],["Memory engine","User-controlled session and long-term memory."],["Multimodal engine","Text, image, audio, video and document adapters."],["Orchestration engine","Task routing, agents and workflow coordination."],["Safety engine","Permissions, privacy, guardrails and audit trails."]];
 const tools=[["OMNINET","Web research, search and connected information sources."],["CONNECTX","Connectors and external service integrations."],["MASTER IDE","Browser-based coding workspace and Node.js runtime."],["Agent workspace","Task-specific agents with checkpoints and approval."],["Cosmic Angel Queen","Optional visual avatar and presence interface."],["Mobile & desktop control","Authorized device and computer workflows."]];
 function cards(target,items){$(target).innerHTML=items.map(([name,desc])=>`<article class="module"><b>${name}</b><p>${desc}</p><p><small>PLANNED · ROADMAP</small></p></article>`).join("");}
@@ -20,3 +20,44 @@ health();
 let installPrompt;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;$("#installBtn").hidden=false;});
 $("#installBtn").addEventListener("click",async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$("#installBtn").hidden=true;});
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));
+
+const cosmicLines={
+ calm:"“Be still. See clearly. Let wisdom guide your next step.”",
+ creative:"“Every bright idea begins with a little wonder. What shall we create?”",
+ guardian:"“Courage is calm strength. Protect what matters and choose with care.”"
+};
+const cosmicGreetings={
+ calm:"“Welcome, friend. Take a breath, notice what is here, and let the next step become clear.”",
+ creative:"“Welcome, creator. Bring me your wildest idea; we can shape it into something meaningful.”",
+ guardian:"“Welcome. I stand for thoughtful choices, clear boundaries and the safety of what you build.”"
+};
+let cosmicMode="calm";
+function setCosmicMode(mode){
+ cosmicMode=mode;
+ document.querySelectorAll("[data-mode]").forEach(item=>{
+  const selected=item.dataset.mode===mode;
+  item.classList.toggle("selected",selected);
+  item.setAttribute("aria-pressed",String(selected));
+ });
+ $("#cosmicStage").dataset.mode=mode;
+ $("#cosmicMessage").textContent=cosmicLines[mode];
+ $("#cosmicGreet").dataset.greeted="false";
+ $("#cosmicGreet").innerHTML='Meet the Queen <span>✧</span>';
+}
+document.querySelectorAll("[data-mode]").forEach(button=>button.addEventListener("click",()=>setCosmicMode(button.dataset.mode)));
+$("#cosmicGreet").addEventListener("click",()=>{
+ $("#cosmicMessage").textContent=cosmicGreetings[cosmicMode];
+ $("#cosmicGreet").dataset.greeted="true";
+ $("#cosmicGreet").innerHTML='A warm welcome <span>✧</span>';
+});
+setCosmicMode("calm");
+document.querySelectorAll("[data-go]").forEach(button=>button.addEventListener("click",()=>showView(button.dataset.go)));
+["engine","tool"].forEach(kind=>{
+ const input=$("#"+kind+"Search"),grid=$("#"+kind+"Grid"),count=$("#"+kind+"Count");
+ if(!input||!grid)return;
+ input.addEventListener("input",()=>{
+  const query=input.value.trim().toLowerCase();
+  [...grid.children].forEach(card=>card.hidden=!card.textContent.toLowerCase().includes(query));
+  if(count)count.textContent=[...grid.children].filter(card=>!card.hidden).length+" shown";
+ });
+});
