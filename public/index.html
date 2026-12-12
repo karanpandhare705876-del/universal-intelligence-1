@@ -36,21 +36,50 @@
   </div>
   <section class="view page-view cosmic-view" id="cosmicView">
     <div class="cosmic-heading"><span class="eyebrow">AETHER · PRESENCE PROJECT</span><h2>Cosmic Angel <span>Queen</span></h2><p>A luminous companion identity for the AETHER universe — designed around calm presence, wisdom, creativity and protection.</p></div>
-    <div class="cosmic-stage" id="cosmicStage">
+    <div class="cosmic-stage" id="cosmicStage" data-mode="calm">
       <div class="cosmic-stars"></div><div class="cosmic-ring ring-a"></div><div class="cosmic-ring ring-b"></div><div class="cosmic-ring ring-c"></div><div class="queen-aura"></div>
-      <svg class="queen-art" viewBox="0 0 420 460" role="img" aria-label="Stylized celestial queen with a crown and luminous wings">
-        <defs><linearGradient id="wing" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7e8bd"/><stop offset=".48" stop-color="#8dc8ed"/><stop offset="1" stop-color="#8979c7"/></linearGradient><linearGradient id="dress" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f2e4c3"/><stop offset=".5" stop-color="#9dbfe7"/><stop offset="1" stop-color="#5d6fa7"/></linearGradient></defs>
-        <path class="wing-shape" d="M190 185 C120 65 30 55 18 90 C70 92 93 142 32 132 C75 170 104 205 55 208 C100 240 136 250 181 238Z" fill="url(#wing)" opacity=".88"/>
-        <path class="wing-shape" d="M230 185 C300 65 390 55 402 90 C350 92 327 142 388 132 C345 170 316 205 365 208 C320 240 284 250 239 238Z" fill="url(#wing)" opacity=".88"/>
-        <path d="M185 130 L165 74 L200 103 L210 48 L222 103 L255 74 L235 133" fill="none" stroke="#f1d99e" stroke-width="7" stroke-linejoin="round"/>
-        <path d="M181 150 Q210 126 239 150 L248 210 Q210 235 172 210Z" fill="#d9e7f4" stroke="#f3dfb2" stroke-width="3"/>
-        <ellipse cx="210" cy="175" rx="31" ry="38" fill="#e8cdb9"/><path d="M179 170 Q174 120 210 125 Q246 120 241 170 Q230 145 210 146 Q190 145 179 170" fill="#26334f"/>
-        <path d="M184 216 Q210 238 236 216 L278 394 Q210 438 142 394Z" fill="url(#dress)" stroke="#e8d5a8" stroke-width="3"/>
-        <path d="M210 229 L210 400 M175 250 L145 385 M245 250 L275 385" stroke="#f9edce" stroke-width="3" opacity=".75"/>
-        <circle cx="210" cy="174" r="5" fill="#7de1e4"/><path d="M196 190 Q210 198 224 190" fill="none" stroke="#a47775" stroke-width="2"/><path d="M179 145 Q210 111 241 145" fill="none" stroke="#d9b879" stroke-width="3"/>
+      <svg class="queen-art" viewBox="0 0 520 500" role="img" aria-label="Original celestial queen illustration with a jeweled crown, flowing hair, luminous feathered wings and a star-lit gown">
+        <defs>
+          <linearGradient id="wingPearl" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff4d9"/><stop offset=".45" stop-color="#a9dcf4"/><stop offset="1" stop-color="#8876c7"/></linearGradient>
+          <linearGradient id="wingShade" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e8d8ff"/><stop offset=".55" stop-color="#91b9e8"/><stop offset="1" stop-color="#536b9f"/></linearGradient>
+          <linearGradient id="gown" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0cf"/><stop offset=".35" stop-color="#b8d8ef"/><stop offset=".72" stop-color="#8d91c7"/><stop offset="1" stop-color="#4c5c91"/></linearGradient>
+          <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#293451"/><stop offset=".55" stop-color="#53628d"/><stop offset="1" stop-color="#202b48"/></linearGradient>
+          <radialGradient id="gem"><stop stop-color="#fff"/><stop offset=".4" stop-color="#b8f4f2"/><stop offset="1" stop-color="#79a8db"/></radialGradient>
+          <filter id="softGlow"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <g class="queen-halo" fill="none" stroke="#e7d5aa" opacity=".8"><circle cx="260" cy="177" r="104" stroke-width="1.5"/><circle cx="260" cy="177" r="114" stroke-width=".7" stroke-dasharray="2 8"/><path d="M260 49v18M260 287v18M132 177h18M370 177h18" stroke-width="2"/></g>
+        <g class="queen-wings">
+          <path d="M226 205C157 72 69 48 30 80c49 2 84 34 89 69-31-27-66-28-91-12 52 15 75 49 83 80-30-20-57-17-75-2 50 13 77 43 99 75 24-18 53-37 91-43Z" fill="url(#wingPearl)" opacity=".9"/>
+          <path d="M294 205C363 72 451 48 490 80c-49 2-84 34-89 69 31-27 66-28 91-12-52 15-75 49-83 80 30-20 57-17 75-2-50 13-77 43-99 75-24-18-53-37-91-43Z" fill="url(#wingPearl)" opacity=".9"/>
+          <g fill="none" stroke="url(#wingShade)" stroke-width="5" stroke-linecap="round" opacity=".9">
+            <path d="M229 207C171 118 104 91 55 91M225 223C166 169 116 151 72 151M218 244C167 220 130 209 94 211M291 207C349 118 416 91 465 91M295 223C354 169 404 151 448 151M302 244C353 220 390 209 426 211"/>
+            <path d="M205 270C161 251 139 260 119 286M315 270C359 251 381 260 401 286"/>
+          </g>
+          <g fill="#fff2d1" opacity=".8"><circle cx="76" cy="111" r="3"/><circle cx="444" cy="111" r="3"/><circle cx="113" cy="239" r="2"/><circle cx="407" cy="239" r="2"/></g>
+        </g>
+        <g class="queen-crown" filter="url(#softGlow)">
+          <path d="M211 102l-18-38 35 23 32-55 32 55 35-23-18 38Z" fill="#d9c08d" stroke="#fff0c8" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M211 102h98l-8 20h-82Z" fill="#b9a06e"/>
+          <circle cx="260" cy="86" r="8" fill="url(#gem)"/><circle cx="222" cy="99" r="4" fill="#a9e6ef"/><circle cx="298" cy="99" r="4" fill="#c8a8ef"/>
+        </g>
+        <g class="queen-hair">
+          <path d="M205 119C168 123 169 183 180 232l-7 69 34-37 12-105ZM315 119c37 4 36 64 25 113l7 69-34-37-12-105Z" fill="url(#hair)"/>
+          <path d="M205 145c-16 52-4 103 5 133M315 145c16 52 4 103-5 133" fill="none" stroke="#8e9bc2" stroke-width="3" opacity=".65"/>
+        </g>
+        <path d="M222 132Q260 113 298 132l13 54q-17 37-51 39-34-2-51-39Z" fill="#efd8c9" stroke="#f8e7d1" stroke-width="2"/>
+        <path d="M210 153q-2-48 50-48 52 0 50 48-15-20-31-22-20 17-69 22Z" fill="url(#hair)"/>
+        <path d="M236 177q8-5 15 0M269 177q8-5 15 0" fill="none" stroke="#53617d" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M253 193q7 5 14 0" fill="none" stroke="#bb8d8c" stroke-width="2" stroke-linecap="round"/>
+        <path d="M231 220q29 18 58 0l18 28q-47 30-94 0Z" fill="#e5d6dc" stroke="#f4e3c8" stroke-width="2"/>
+        <path d="M210 239Q260 260 310 239l76 192q-126 72-252 0Z" fill="url(#gown)" stroke="#f1dfb8" stroke-width="3"/>
+        <path d="M260 255v177M225 269l-39 145M295 269l39 145" fill="none" stroke="#fff3d6" stroke-width="3" opacity=".8"/>
+        <path d="M260 263l-12 22 12 14 12-14Z" fill="url(#gem)" stroke="#fff4d8" stroke-width="2"/>
+        <g class="gown-stars" fill="#fff4d5" filter="url(#softGlow)"><path d="M205 326l4 10 10 4-10 4-4 10-4-10-10-4 10-4Z"/><path d="M323 350l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/><circle cx="238" cy="386" r="3"/><circle cx="286" cy="405" r="2.5"/></g>
+        <path d="M185 433q75 34 150 0" fill="none" stroke="#f4dfb6" stroke-width="2" opacity=".8"/>
       </svg>
       <div class="cosmic-caption"><span class="cosmic-star-icon">✦</span><span>THE CELESTIAL PRESENCE</span><small>WISDOM · GRACE · COURAGE</small></div>
     </div>
+    <div class="cosmic-values" aria-label="Queen values"><span>✧ Wisdom</span><span>♡ Empathy</span><span>◇ Courage</span><span>☼ Wonder</span></div>
     <div class="cosmic-controls">
       <div class="cosmic-mode"><span class="eyebrow">PRESENCE MODE</span><div class="mode-options" role="group" aria-label="Presence mode"><button class="mode-btn selected" data-mode="calm">Calm</button><button class="mode-btn" data-mode="creative">Creative</button><button class="mode-btn" data-mode="guardian">Guardian</button></div></div>
       <div class="cosmic-message"><span class="eyebrow">MESSAGE</span><p id="cosmicMessage" aria-live="polite">“Be still. See clearly. Let wisdom guide your next step.”</p><button class="primary-btn" id="cosmicGreet">Meet the Queen <span>✧</span></button></div>
