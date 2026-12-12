@@ -23,20 +23,34 @@ if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.ser
 
 const cosmicLines={
  calm:"“Be still. See clearly. Let wisdom guide your next step.”",
- creative:"“Imagine without limits. Give your brightest ideas a form.”",
- guardian:"“Stand with courage. Protect what matters. Choose with care.”"
+ creative:"“Every bright idea begins with a little wonder. What shall we create?”",
+ guardian:"“Courage is calm strength. Protect what matters and choose with care.”"
+};
+const cosmicGreetings={
+ calm:"“Welcome, friend. Take a breath, notice what is here, and let the next step become clear.”",
+ creative:"“Welcome, creator. Bring me your wildest idea; we can shape it into something meaningful.”",
+ guardian:"“Welcome. I stand for thoughtful choices, clear boundaries and the safety of what you build.”"
 };
 let cosmicMode="calm";
-document.querySelectorAll("[data-mode]").forEach(button=>button.addEventListener("click",()=>{
- cosmicMode=button.dataset.mode;
- document.querySelectorAll("[data-mode]").forEach(item=>item.classList.toggle("selected",item===button));
- $("#cosmicStage").dataset.mode=cosmicMode;
- $("#cosmicMessage").textContent=cosmicLines[cosmicMode];
-}));
+function setCosmicMode(mode){
+ cosmicMode=mode;
+ document.querySelectorAll("[data-mode]").forEach(item=>{
+  const selected=item.dataset.mode===mode;
+  item.classList.toggle("selected",selected);
+  item.setAttribute("aria-pressed",String(selected));
+ });
+ $("#cosmicStage").dataset.mode=mode;
+ $("#cosmicMessage").textContent=cosmicLines[mode];
+ $("#cosmicGreet").dataset.greeted="false";
+ $("#cosmicGreet").innerHTML='Meet the Queen <span>✧</span>';
+}
+document.querySelectorAll("[data-mode]").forEach(button=>button.addEventListener("click",()=>setCosmicMode(button.dataset.mode)));
 $("#cosmicGreet").addEventListener("click",()=>{
- const messages={calm:"“Welcome. Take one breath, observe what is here, and move only when the moment calls for it.”",creative:"“Welcome, creator. Tell me the idea you want to bring into existence.”",guardian:"“I stand for thoughtful choices, clear boundaries and the safety of your work.”"};
- $("#cosmicMessage").textContent=messages[cosmicMode];
+ $("#cosmicMessage").textContent=cosmicGreetings[cosmicMode];
+ $("#cosmicGreet").dataset.greeted="true";
+ $("#cosmicGreet").innerHTML='A warm welcome <span>✧</span>';
 });
+setCosmicMode("calm");
 document.querySelectorAll("[data-go]").forEach(button=>button.addEventListener("click",()=>showView(button.dataset.go)));
 ["engine","tool"].forEach(kind=>{
  const input=$("#"+kind+"Search"),grid=$("#"+kind+"Grid"),count=$("#"+kind+"Count");
