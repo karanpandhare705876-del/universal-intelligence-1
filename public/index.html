@@ -34,5 +34,28 @@
       <section class="view page-view" id="toolsView"><p class="eyebrow">CAPABILITY DIRECTORY</p><h2>Tools & modules</h2><p class="muted">A roadmap of capabilities for the AETHER ecosystem.</p><div class="module-grid" id="toolGrid"></div></section>
     </main>
   </div>
+  <section class="view page-view cosmic-view" id="cosmicView">
+    <div class="cosmic-heading"><span class="eyebrow">AETHER · PRESENCE PROJECT</span><h2>Cosmic Angel <span>Queen</span></h2><p>A luminous companion identity for the AETHER universe — designed around calm presence, wisdom, creativity and protection.</p></div>
+    <div class="cosmic-stage" id="cosmicStage">
+      <div class="cosmic-stars"></div><div class="cosmic-ring ring-a"></div><div class="cosmic-ring ring-b"></div><div class="cosmic-ring ring-c"></div><div class="queen-aura"></div>
+      <svg class="queen-art" viewBox="0 0 420 460" role="img" aria-label="Stylized celestial queen with a crown and luminous wings">
+        <defs><linearGradient id="wing" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7e8bd"/><stop offset=".48" stop-color="#8dc8ed"/><stop offset="1" stop-color="#8979c7"/></linearGradient><linearGradient id="dress" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f2e4c3"/><stop offset=".5" stop-color="#9dbfe7"/><stop offset="1" stop-color="#5d6fa7"/></linearGradient></defs>
+        <path class="wing-shape" d="M190 185 C120 65 30 55 18 90 C70 92 93 142 32 132 C75 170 104 205 55 208 C100 240 136 250 181 238Z" fill="url(#wing)" opacity=".88"/>
+        <path class="wing-shape" d="M230 185 C300 65 390 55 402 90 C350 92 327 142 388 132 C345 170 316 205 365 208 C320 240 284 250 239 238Z" fill="url(#wing)" opacity=".88"/>
+        <path d="M185 130 L165 74 L200 103 L210 48 L222 103 L255 74 L235 133" fill="none" stroke="#f1d99e" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M181 150 Q210 126 239 150 L248 210 Q210 235 172 210Z" fill="#d9e7f4" stroke="#f3dfb2" stroke-width="3"/>
+        <ellipse cx="210" cy="175" rx="31" ry="38" fill="#e8cdb9"/><path d="M179 170 Q174 120 210 125 Q246 120 241 170 Q230 145 210 146 Q190 145 179 170" fill="#26334f"/>
+        <path d="M184 216 Q210 238 236 216 L278 394 Q210 438 142 394Z" fill="url(#dress)" stroke="#e8d5a8" stroke-width="3"/>
+        <path d="M210 229 L210 400 M175 250 L145 385 M245 250 L275 385" stroke="#f9edce" stroke-width="3" opacity=".75"/>
+        <circle cx="210" cy="174" r="5" fill="#7de1e4"/><path d="M196 190 Q210 198 224 190" fill="none" stroke="#a47775" stroke-width="2"/><path d="M179 145 Q210 111 241 145" fill="none" stroke="#d9b879" stroke-width="3"/>
+      </svg>
+      <div class="cosmic-caption"><span class="cosmic-star-icon">✦</span><span>THE CELESTIAL PRESENCE</span><small>WISDOM · GRACE · COURAGE</small></div>
+    </div>
+    <div class="cosmic-controls">
+      <div class="cosmic-mode"><span class="eyebrow">PRESENCE MODE</span><div class="mode-options" role="group" aria-label="Presence mode"><button class="mode-btn selected" data-mode="calm">Calm</button><button class="mode-btn" data-mode="creative">Creative</button><button class="mode-btn" data-mode="guardian">Guardian</button></div></div>
+      <div class="cosmic-message"><span class="eyebrow">MESSAGE</span><p id="cosmicMessage" aria-live="polite">“Be still. See clearly. Let wisdom guide your next step.”</p><button class="primary-btn" id="cosmicGreet">Meet the Queen <span>✧</span></button></div>
+    </div>
+    <p class="cosmic-disclaimer">Visual concept prototype · Interactive modes are local UI states. AI conversation, voice and autonomous actions are not connected yet.</p>
+  </section>
   <script src="/app.js" type="module"></script>
 </body></html>
